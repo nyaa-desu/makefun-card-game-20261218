@@ -1,0 +1,95 @@
+/* The Gilded Trick — gilded salon art direction: deep green, oxblood, gold */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#0c2b21;--green2:#123a2c;--ox:#4a1016;--ox2:#6d1a22;--gold:#c9a227;--gold2:#f0d47a;--cream:#f6ead2;--ink:#241a12;--red:#a61e2e;--black:#23202b}
+body{font-family:Georgia,'Times New Roman',serif;background:radial-gradient(1200px 700px at 50% 30%,#17402f 0%,var(--green) 55%,#06170f 100%);color:var(--cream);min-height:100vh;overflow-x:hidden}
+#app{max-width:1280px;margin:0 auto;padding:14px 18px 20px;min-height:100vh}
+h1,h2,h3{font-family:Georgia,serif;letter-spacing:.04em}
+button{font-family:inherit;cursor:pointer}
+.frame{border:3px double var(--gold);outline:1px solid #7a5f14;outline-offset:5px;background:linear-gradient(160deg,rgba(74,16,22,.92),rgba(12,43,33,.94));border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 0 80px rgba(0,0,0,.45);padding:22px 28px;position:relative}
+.frame:before,.frame:after{content:"✦";position:absolute;color:var(--gold2);font-size:22px}
+.frame:before{top:6px;left:12px}.frame:after{bottom:6px;right:12px}
+.gold{color:var(--gold2)} .small{font-size:13px;opacity:.92}
+.btn{background:linear-gradient(180deg,#8a6a18,#5f470c);color:#fff7dd;border:2px solid var(--gold2);border-radius:10px;padding:11px 22px;font-size:17px;letter-spacing:.06em;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.btn:hover{filter:brightness(1.18)} .btn.alt{background:linear-gradient(180deg,var(--ox2),var(--ox))}
+.btn:focus-visible,.card:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
+.counts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.count{background:rgba(0,0,0,.38);border:1px solid var(--gold);border-radius:10px;padding:8px 16px;text-align:center}
+.count b{font-size:26px;color:var(--gold2);display:block;line-height:1}
+.count span{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+/* playing cards */
+.card{width:86px;height:122px;background:linear-gradient(165deg,#fffaf0,#f1e2c4);border:2px solid #8a6a18;border-radius:10px;color:var(--ink);position:relative;padding:6px 7px;box-shadow:0 6px 14px rgba(0,0,0,.45);transition:transform .18s,box-shadow .18s;text-align:left;flex:0 0 auto}
+.card.red{color:var(--red)} .card.black{color:var(--black)}
+.card .corner{font-weight:bold;font-size:19px;line-height:1.05}
+.card .corner small{display:block;font-size:17px}
+.card .pip{position:absolute;inset:26px 8px 24px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.card .epithet{position:absolute;left:5px;right:5px;bottom:5px;font-size:9.5px;font-style:italic;text-align:center;line-height:1.15}
+.card.court{background:linear-gradient(165deg,#fff6da,#ecd9a8);border-color:var(--gold);box-shadow:0 0 0 2px #7a5f14,0 8px 18px rgba(0,0,0,.5)}
+.card.trump:after{content:"TRUMP";position:absolute;top:5px;right:5px;font-size:8px;letter-spacing:.1em;background:var(--ox2);color:var(--gold2);padding:2px 4px;border-radius:4px}
+.card.sel{transform:translateY(-16px) scale(1.06);box-shadow:0 0 0 3px var(--gold2),0 18px 28px rgba(0,0,0,.6)}
+.card.playable:hover{transform:translateY(-10px)}
+.card.back{background:repeating-linear-gradient(45deg,#5d141d 0 8px,#3d0d13 8px 16px);border-color:var(--gold);color:var(--gold2)}
+.card.back .pip{font-size:34px}
+.card.mini{width:54px;height:76px;padding:4px 5px}
+.card.mini .corner{font-size:15px}.card.mini .corner small{font-size:13px}
+.card.mini .pip{font-size:28px;inset:20px 4px 16px}.card.mini .epithet{display:none}
+@keyframes dealIn{from{transform:translateY(-26px) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.dealt{animation:dealIn .35s both}
+@keyframes flourish{0%{transform:scale(.7) rotate(-6deg);opacity:0}60%{transform:scale(1.12) rotate(2deg)}100%{transform:scale(1);opacity:1}}
+.flourish{animation:flourish .6s both}
+/* title */
+.title-wrap{text-align:center;padding-top:8px}
+.kicker{letter-spacing:.42em;text-transform:uppercase;color:var(--gold2);font-size:14px}
+.game-title{font-size:68px;line-height:1.02;color:var(--cream);text-shadow:0 3px 0 #7a5f14,0 10px 30px rgba(0,0,0,.7);margin:8px 0 2px}
+.subtitle{font-size:23px;font-style:italic;color:var(--gold2)}
+.fan{display:flex;justify-content:center;margin:20px 0 6px}
+.fan .card{margin:0 -14px}
+.fan .card:nth-child(1){transform:rotate(-16deg) translateY(14px)}
+.fan .card:nth-child(2){transform:rotate(-8deg) translateY(4px)}
+.fan .card:nth-child(3){transform:translateY(-4px) scale(1.08);z-index:2}
+.fan .card:nth-child(4){transform:rotate(8deg) translateY(4px)}
+.fan .card:nth-child(5){transform:rotate(16deg) translateY(14px)}
+.medallions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.medal{width:150px;text-align:center;background:rgba(0,0,0,.35);border:1px solid var(--gold);border-radius:12px;padding:10px 6px}
+.medal .face{width:58px;height:58px;margin:0 auto 6px;border-radius:50%;border:3px double var(--gold2);display:flex;align-items:center;justify-content:center;font-size:30px;background:radial-gradient(circle at 35% 30%,#7d2430,var(--ox))}
+.medal b{display:block;font-size:14.5px}.medal span{font-size:11.5px;font-style:italic;opacity:.9}
+/* table */
+.hud{display:flex;gap:10px;align-items:stretch;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.hud .box{background:rgba(0,0,0,.42);border:1px solid var(--gold);border-radius:10px;padding:7px 14px;text-align:center;min-width:118px}
+.hud .box b{font-size:24px;color:var(--gold2);display:block;line-height:1.1}
+.hud .box span{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.opp-row,.hand-row{display:flex;gap:8px;justify-content:center;align-items:flex-end;min-height:80px}
+.hand-row{min-height:112px;align-items:flex-end;padding-top:16px}
+.hand-row .card{width:74px;height:106px}
+.hand-row .card .pip{font-size:36px}
+.who{display:flex;justify-content:space-between;align-items:center;margin:4px 2px}
+.who b{font-size:19px}.who .tag{font-style:italic;color:var(--gold2);font-size:14px}
+.lanes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:10px 0}
+.lane{border:2px solid var(--gold);border-radius:14px;padding:8px 12px;background:linear-gradient(180deg,rgba(0,0,0,.34),rgba(0,0,0,.16));min-height:0;cursor:pointer}
+.lane:hover{border-color:var(--gold2)} .lane.armed{box-shadow:0 0 0 3px var(--gold2)}
+.lane h3{font-size:21px;text-align:center}.lane .effect{text-align:center;font-size:12.5px;font-style:italic;opacity:.95;min-height:18px}
+.lane .side{display:flex;gap:5px;justify-content:center;min-height:78px;align-items:center;flex-wrap:wrap;margin:2px 0 6px}
+.lane .totals{display:flex;justify-content:space-between;font-size:15px;border-top:1px dashed var(--gold);padding-top:6px}
+.lane .totals b{color:var(--gold2);font-size:19px}
+.lane.won-you{box-shadow:inset 0 0 0 3px #57c98a}.lane.won-opp{box-shadow:inset 0 0 0 3px #e05a6a}
+.log{background:rgba(0,0,0,.45);border:1px solid #7a5f14;border-radius:10px;padding:8px 14px;font-size:14px;min-height:44px}
+.log div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prompt{text-align:center;font-size:19px;margin:8px 0 2px;color:var(--gold2)}
+/* screens */
+.screen{text-align:center}
+.screen h2{font-size:52px;margin:6px 0}
+.draft-cards{display:flex;gap:26px;justify-content:center;margin:24px 0}
+.draft-cards .card{width:150px;height:214px}
+.draft-cards .card .corner{font-size:30px}.draft-cards .card .pip{font-size:76px}
+.draft-cards .card .epithet{font-size:13px}
+.codex-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;text-align:left;margin:16px 0}
+.codex-grid .house{border:1px solid var(--gold);border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.32)}
+.codex-grid h3{font-size:19px}.codex-grid li{font-size:13.5px;margin:3px 0 3px 16px}
+.rules{text-align:left;max-width:820px;margin:14px auto;font-size:17px;line-height:1.55}
+.rules li{margin:7px 0 7px 22px}
+.overlay{position:fixed;inset:0;background:rgba(3,10,7,.78);display:flex;align-items:center;justify-content:center;z-index:9}
+.overlay .frame{max-width:560px;text-align:center}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ox);border:2px solid var(--gold2);color:var(--cream);padding:10px 22px;border-radius:10px;font-size:17px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#toast.show{opacity:1}
+kbd{background:#000;border:1px solid var(--gold);border-radius:4px;padding:1px 6px;font-family:inherit}
+@media(max-width:900px){.game-title{font-size:46px}.lanes{grid-template-columns:1fr}.codex-grid{grid-template-columns:1fr 1fr}.card{width:64px;height:94px}}
